@@ -1,0 +1,102 @@
+
+> temp_app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+✓ Ready in 560ms
+
+ GET / 200 in 776ms (next.js: 308ms, application-code: 467ms)
+ GET /businesses 200 in 80ms (next.js: 27ms, application-code: 53ms)
+ POST /businesses 200 in 94ms (next.js: 6ms, application-code: 88ms)
+  └─ ƒ <inline action>({}) in 15ms src/businesses/page.tsx
+ POST /businesses 200 in 66ms (next.js: 5ms, application-code: 61ms)
+  └─ ƒ <inline action>({}) in 6ms src/businesses/page.tsx
+ GET /team 200 in 73ms (next.js: 24ms, application-code: 50ms)
+ POST /team 200 in 54ms (next.js: 3ms, application-code: 51ms)
+  └─ ƒ <inline action>({}) in 5ms src/team/page.tsx
+ GET /tasks 200 in 74ms (next.js: 30ms, application-code: 45ms)
+⨯ Error: Event handlers cannot be passed to Client Component props.
+  <select name="status" defaultValue=... onChange={function onChange} className=... children=...>
+                                                  ^^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '2979041195'
+}
+ POST /tasks 200 in 733ms (next.js: 5ms, application-code: 728ms)
+  └─ ƒ <inline action>({}) in 8ms src/tasks/page.tsx
+[browser] Uncaught Error: Event handlers cannot be passed to Client Component props.
+  <select name="status" defaultValue=... onChange={function onChange} className=... children=...>
+                                                  ^^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>:1:18)
+✓ Compiled in 169ms
+ GET / 200 in 252ms (next.js: 85ms, application-code: 167ms)
+ GET /businesses 200 in 71ms (next.js: 12ms, application-code: 59ms)
+ POST /businesses 200 in 83ms (next.js: 10ms, application-code: 72ms)
+  └─ ƒ <inline action>({}) in 9ms src/businesses/page.tsx
+ POST /businesses 200 in 61ms (next.js: 4ms, application-code: 57ms)
+  └─ ƒ <inline action>({}) in 7ms src/businesses/page.tsx
+ GET /team 200 in 45ms (next.js: 11ms, application-code: 33ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["prisma"].user.create()` invocation in
+/app/.next/dev/server/chunks/ssr/_0j3d49l._.js:51:156
+
+  48     });
+  49 }
+  50 async function createUser(name, email) {
+→ 51     const user = await {imported module ./src/lib/prisma.ts}["prisma"].user.create(
+Unique constraint failed on the fields: (`email`)
+    at <unknown> (src/actions/dashboard.ts:14:34)
+    at async createUser (src/actions/dashboard.ts:14:16)
+    at async handleCreateUser (src/app/team/page.tsx:12:7)
+  12 |
+  13 | export async function createUser(name: string, email: string) {
+> 14 |   const user = await prisma.user.create({
+     |                                  ^
+  15 |     data: { name, email },
+  16 |   });
+  17 |   revalidatePath('/'); {
+  code: 'P2002',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'User', target: [ 'email' ] },
+  digest: '3483246473'
+}
+ POST /team 500 in 640ms (next.js: 3ms, application-code: 636ms)
+  └─ ƒ <inline action>({}) in 8ms src/team/page.tsx
+[browser] Uncaught PrismaClientKnownRequestError:
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].user.create()` invocation in
+/app/.next/dev/server/chunks/ssr/_0j3d49l._.js:51:156
+
+  48     });
+  49 }
+  50 async function createUser(name, email) {
+→ 51     const user = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["prisma"].user.create(
+Unique constraint failed on the fields: (`email`)
+    at <unknown> (src/actions/dashboard.ts:14:34)
+    at  createUser (src/actions/dashboard.ts:14:16)
+    at  handleCreateUser (src/app/team/page.tsx:12:7)
+    at form (<anonymous>)
+    at TeamPage (src/app/team/page.tsx:25:9)
+  12 |
+  13 | export async function createUser(name: string, email: string) {
+> 14 |   const user = await prisma.user.create({
+     |                                  ^
+  15 |     data: { name, email },
+  16 |   });
+  17 |   revalidatePath('/');
+ GET / 200 in 104ms (next.js: 6ms, application-code: 99ms)
+ GET /businesses 200 in 61ms (next.js: 3ms, application-code: 58ms)
+ POST /businesses 200 in 88ms (next.js: 4ms, application-code: 84ms)
+  └─ ƒ <inline action>({}) in 13ms src/businesses/page.tsx
+ POST /businesses 200 in 84ms (next.js: 6ms, application-code: 78ms)
+  └─ ƒ <inline action>({}) in 10ms src/businesses/page.tsx
+ GET /team 200 in 74ms (next.js: 3ms, application-code: 71ms)
+ POST /team 200 in 82ms (next.js: 4ms, application-code: 78ms)
+  └─ ƒ <inline action>({}) in 17ms src/team/page.tsx
+ GET /tasks 200 in 85ms (next.js: 26ms, application-code: 58ms)
+ POST /tasks 200 in 139ms (next.js: 5ms, application-code: 134ms)
+  └─ ƒ <inline action>({}) in 10ms src/tasks/page.tsx
+[?25h
